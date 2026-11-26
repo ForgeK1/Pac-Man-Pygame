@@ -5,6 +5,7 @@ Description: The Credits Scene class displays who created the game, who owns the
 #Import pygame libraries
 import pygame
 from Functions.Button import Button
+import webbrowser
 
 class CreditsScene:
     #A constructor to initialize an instance of a Credits Scene
@@ -29,6 +30,11 @@ class CreditsScene:
         #Variables to ensure the back button has been pressed only once
         self.previous_button_event = None
         self.back_button_has_been_pressed = False
+
+        #Variables to create an interactble GitHub hyperlink
+        self.github_text_rect = None
+        self.github_link_is_clicked = False
+        self.HYPERLINK = (0, 127, 255) #Default color is blue
 
     #A method to run the Credts Scene
     def run(self, event, debug_mode):
@@ -66,8 +72,60 @@ class CreditsScene:
         #Blits the profile image onto the Credits Scene surface
         self.credits_scene.blit(author_image, author_image_rect)
 
+        #A method to set up the credits text section: who created the game, who owns the copyright, and GitHub project link)
+        self.set_up_credits_text()
+
         #Sets up an interactable back button
         self.set_up_back_button()
+
+    #A method to set up the title and text of the credits section
+    def set_up_credits_text(self):
+        title_font = pygame.font.Font('Fonts/Pixel/DePixelHalbfett.ttf', 10)        
+        text_font = pygame.font.Font('Fonts/Pixel/DePixelHalbfett.ttf', 8)
+        DARK_YELLOW = (241, 196, 15)
+
+        #Copyright text
+
+        copyright_title = title_font.render('Copyright', True, DARK_YELLOW)
+        copyright_title_rect = copyright_title.get_rect()
+        copyright_title_rect.center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 150)        
+
+        copyright_text = text_font.render('Bandai Namco Entertainment', True, DARK_YELLOW)
+        copyright_text_rect = copyright_text.get_rect()
+        copyright_text_rect.center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 165)
+
+        self.credits_scene.blit(copyright_title, copyright_title_rect)
+        self.credits_scene.blit(copyright_text, copyright_text_rect)
+
+        #Author text
+
+        author_title = title_font.render('Author', True, DARK_YELLOW)
+        author_title_rect = author_title.get_rect()
+        author_title_rect.center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 190)        
+
+        author_text = text_font.render('Keyvan M. Kani', True, DARK_YELLOW)
+        author_text_rect = author_text.get_rect()
+        author_text_rect.center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 205)
+
+        self.credits_scene.blit(author_title, author_title_rect)
+        self.credits_scene.blit(author_text, author_text_rect)
+
+        #GitHub text
+
+        github_title = title_font.render('GitHub', True, DARK_YELLOW)
+        github_title_rect = github_title.get_rect()
+        github_title_rect.center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 230)        
+
+        text_font.set_underline(True)
+
+        github_text = text_font.render('Pac-Man-Pygame (Link)', True, self.HYPERLINK)
+        self.github_text_rect = github_text.get_rect()
+        self.github_text_rect.center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 245)
+
+        text_font.set_underline(False)
+
+        self.credits_scene.blit(github_title, github_title_rect)
+        self.credits_scene.blit(github_text, self.github_text_rect)
 
     #A method to set up the back button
     def set_up_back_button(self):
@@ -126,6 +184,27 @@ class CreditsScene:
         #Debug code to ensure that the function contains all the events done by the player 
             # print(event.dict)
             # print(mouse_pos)
+
+        '''
+        A section to create an interactable GitHub link
+        '''
+        #Checks if the mouse is hovering over the link
+        if(self.github_text_rect.collidepoint(mouse_pos)):
+            self.HYPERLINK = (153,50,204) #Purple
+
+            #If the player clicks the link, the Pygame GitHub page is opened
+            if('button' in event.dict and                 
+                event.type == pygame.MOUSEBUTTONDOWN and  
+                event.dict.get('button') == 1 and
+                self.github_link_is_clicked is False):
+                webbrowser.open("https://github.com/ForgeK1/Pac-Man-Pygame")
+                self.github_link_is_clicked = True
+        else:
+            self.HYPERLINK = (0, 127, 255) #Blue
+            self.github_link_is_clicked = False
+
+                   
+        
     
     '''
     Why does this method exist?:
