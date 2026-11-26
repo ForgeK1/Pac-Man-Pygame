@@ -64,7 +64,7 @@ class CreditsScene:
         self.credits_scene.blit(background_menu, background_menu_rect)
 
         #Sets up the GitHub profile picture of pygame's author (which is me :D)
-        author_image = pygame.image.load('Images/other/GitHub pfp.png')
+        author_image = pygame.image.load('Images/Other/GitHub pfp.png')
         author_image = pygame.transform.scale(author_image, (100, 100))
         author_image_rect = author_image.get_rect()
         author_image_rect.center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 80)
