@@ -14,10 +14,13 @@ from Scenes.GameplayScene import GameplayScene
 #Initializes all pygame modules
 pygame.init()
 
-#Creates display surface using pygame's display module
+'''
+Creates display surface using pygame's display module (SRCALPHA allows for transparency and SCALED 
+allows for the game to scale to the user's monitor resolution regardless of their Operating System)
+'''
 WINDOW_WIDTH = 480
 WINDOW_HEIGHT = 640 
-display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+display_surface = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA | pygame.SCALED)
 
 #Sets the game's icon and caption
 game_icon_image = pygame.image.load('Images/Pac-Man/icon.png')
@@ -32,7 +35,7 @@ clock = pygame.time.Clock()
 Sets up the Game State Manager to keep track of different scenes and running state during gameplay
     NOTE: The Game State Manager the Splash Scene when opening the game for the first time
 '''
-game_state_manager = GameStateManager('Credits Scene', True)
+game_state_manager = GameStateManager('Splash Scene', True)
 
 #Sets up scenes of the game
 splash_scene = SplashScene(display_surface, game_state_manager, WINDOW_WIDTH, WINDOW_HEIGHT)
