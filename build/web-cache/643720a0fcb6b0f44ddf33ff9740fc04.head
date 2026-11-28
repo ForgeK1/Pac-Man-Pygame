@@ -1,0 +1,24 @@
+Connection: close
+Content-Length: 318
+Server: GitHub.com
+Content-Type: image/vnd.microsoft.icon
+Last-Modified: Wed, 07 Oct 2026 14:46:40 GMT
+Access-Control-Allow-Origin: *
+Strict-Transport-Security: max-age=31556952
+ETag: "6ac65b50-13e"
+expires: Sat, 28 Nov 2026 06:57:37 GMT
+Cache-Control: max-age=600
+x-proxy-cache: MISS
+X-GitHub-Request-Id: 6B4E:325FF:2EDF33:3454E2:6B0A7909
+x-github-edge-region: westus3
+Accept-Ranges: bytes
+Date: Sat, 28 Nov 2026 06:47:37 GMT
+Via: 1.1 varnish
+Age: 0
+X-Served-By: cache-bur-kbur8200074-BUR
+X-Cache: MISS
+X-Cache-Hits: 0
+X-Timer: S1795848457.311594,VS0,VE87
+Vary: Accept-Encoding
+X-Fastly-Request-ID: b129aae20322a776cdfda85a4f11eb517a8e4cac
+

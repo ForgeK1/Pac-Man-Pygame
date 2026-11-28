@@ -9,6 +9,7 @@ import asyncio
 from GameStateManager import GameStateManager
 from Scenes.SplashScene import SplashScene
 from Scenes.MainMenuScene import MainMenuScene
+from Scenes.CreditsScene import CreditsScene
 from Scenes.GameplayScene import GameplayScene
 
 class Game():
@@ -45,10 +46,11 @@ class Game():
         #Sets up scenes of the game
         self.splash_scene = SplashScene(self.display_surface, self.game_state_manager, self.WINDOW_WIDTH, self.WINDOW_HEIGHT)
         self.main_menu_scene = MainMenuScene(self.display_surface, self.game_state_manager, self.WINDOW_WIDTH, self.WINDOW_HEIGHT)
+        self.credits_scene = CreditsScene(self.display_surface, self.game_state_manager, self.WINDOW_WIDTH, self.WINDOW_HEIGHT)
         self.gameplay_scene = GameplayScene(self.display_surface, self.game_state_manager, self.WINDOW_WIDTH, self.WINDOW_HEIGHT)
 
         #A dictionary that matches keys with their respective scenes to help the Game State Manager switch between scenes of the game
-        self.list_of_states = {'Splash Scene':self.splash_scene, 'Main Menu Scene':self.main_menu_scene, 'Gameplay Scene':self.gameplay_scene}
+        self.list_of_states = {'Splash Scene':self.splash_scene, 'Main Menu Scene':self.main_menu_scene, 'Credits Scene':self.credits_scene, 'Gameplay Scene':self.gameplay_scene}
 
         #A variable to check if the player wants to enter debugging mode (by clicking 'D' or 'd' in on their keyboard)
         self.debug_mode = False

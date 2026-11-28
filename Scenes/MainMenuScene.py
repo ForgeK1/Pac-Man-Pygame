@@ -28,12 +28,11 @@ class MainMenuScene:
         self.main_menu_surface = pygame.Surface((self.WINDOW_WIDTH, self.WINDOW_HEIGHT), pygame.SRCALPHA)
 
         #Variables for the character & power pellet objects
-        self.pac_man = PacMan(70, 70, "Right", 320, 270, True, 100, self.main_menu_surface)
-        self.blinky = Blinky(70, 70, "Right", 80, 220, True, 100, self.main_menu_surface, self.game_state_manager)
-        self.pinky = Pinky(70, 70, "Right", 180, 220, True, 100, self.main_menu_surface, self.game_state_manager)
-        self.inky = Inky(70, 70, "Right", 80, 320, True, 100, self.main_menu_surface, self.game_state_manager)
-        self.clyde = Clyde(70, 70, "Right", 180, 320, True, 100, self.main_menu_surface, self.game_state_manager)
-        self.power_pellet_image = pygame.image.load('Images/Dots/power_pellet.png')
+        self.pac_man = PacMan(40, 40, 'Right', 300, 425, True, 100, self.main_menu_surface)
+        self.blinky = Blinky(40, 40, 'Right', 180, 395, True, 100, self.main_menu_surface, self.game_state_manager)
+        self.pinky = Pinky(40, 40, 'Right', 240, 395, True, 100, self.main_menu_surface, self.game_state_manager)
+        self.inky = Inky(40, 40, 'Right', 180, 455, True, 100, self.main_menu_surface, self.game_state_manager)
+        self.clyde = Clyde(40, 40, 'Right', 240, 455, True, 100, self.main_menu_surface, self.game_state_manager)
 
         #Variables for the interactable buttons
         self.play_button = Button('Images/Button/non_highlighted.png', 'Images/Button/highlighted.png', 'Images/Button/pressed.png', 
@@ -141,12 +140,12 @@ class MainMenuScene:
         #If the player clicked and let go of the play button, then they will be directed to the Gameplay Scene
         if(self.play_button.check_input(mouse_pos, mouse_click, mouse_let_go)):
             #Stops playing and unloads the Pac-Man Theme Remix for the Main Menu Scene from the music_mixer
-            pygame.mixer_music.stop()
-            pygame.mixer_music.unload()
+            pygame.mixer.music.stop()
+            pygame.mixer.music.unload()
 
             #Loads and plays the Pac-Man Start Theme when switching to the Gameplay Scene
-            pygame.mixer_music.load('Audio/Music/Pac-Man Start Theme.wav')
-            pygame.mixer_music.play()
+            pygame.mixer.music.load('Audio/Music/Pac-Man Start Theme.ogg')
+            pygame.mixer.music.play()
             
             self.game_state_manager.set_scene_state('Gameplay Scene')
 
