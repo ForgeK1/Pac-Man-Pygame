@@ -19,10 +19,13 @@ class Game():
         #Initializes all pygame modules
         pygame.init()
 
-        #Creates display surface using pygame's display module
+        '''
+        Creates display surface using pygame's display module (SRCALPHA allows for transparency and SCALED 
+        allows for the game to scale to the user's monitor resolution regardless of their Operating System)
+        '''
         self.WINDOW_WIDTH = 480
         self.WINDOW_HEIGHT = 640 
-        self.display_surface = pygame.display.set_mode((self.WINDOW_WIDTH, self.WINDOW_HEIGHT), pygame.SRCALPHA)
+        self.display_surface = pygame.display.set_mode((self.WINDOW_WIDTH, self.WINDOW_HEIGHT), pygame.SRCALPHA | pygame.SCALED)
 
         #Sets the game's icon and caption
         self.game_icon_image = pygame.image.load('Images/Pac-Man/icon.png')

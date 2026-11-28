@@ -37,9 +37,13 @@ class MainMenuScene:
 
         #Variables for the interactable buttons
         self.play_button = Button('Images/Button/non_highlighted.png', 'Images/Button/highlighted.png', 'Images/Button/pressed.png', 
-                                  'Play', "black", "black", "black", 'Fonts/Pixel/DePixelHalbfett.ttf', 24)
-        self.quit_button = Button('Images/Button/non_highlighted.png', 'Images/Button/highlighted.png', 'Images/Button/pressed.png', 
-                                  'Quit', "black", "black", "black", 'Fonts/Pixel/DePixelHalbfett.ttf', 24)
+                                  'black', 'black', 'black', 'Play', 'Fonts/Pixel/DePixelHalbfett.ttf', 22)
+        self.credits_button = Button('Images/Button/non_highlighted.png', 'Images/Button/highlighted.png', 'Images/Button/pressed.png', 
+                                     'black', 'black', 'black', 'Credits', 'Fonts/Pixel/DePixelHalbfett.ttf', 22)
+
+        #Variables to ensure the credits button has been pressed only once
+        self.previous_button_event = None
+        self.credits_button_has_been_pressed = False
     
     #A method to run Main Menu Scene
     def run(self, event, debug_mode): 
@@ -60,20 +64,16 @@ class MainMenuScene:
         #Fills the background color of the Main Menu Scene
         self.main_menu_surface.fill('black')
 
-        #Sets up the color for the scene borders and text
-        DARK_YELLOW = (241, 196, 15)
+        #Set up the background menu
+        background_menu = pygame.image.load('Images/Main Menu Background.png')
+        background_menu_rect = background_menu.get_rect()
+        background_menu_rect.center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2)
 
-        #Loads a custom font to use for the Main Menu Scene title
-        pacmania_font = pygame.font.Font('Fonts/Pacmania/Pacmania-Normal.ttf', 86)
+        #Blits the background menu
+        self.main_menu_surface.blit(background_menu, background_menu_rect)
 
-        #Sets up the screen title by creating a render (surface object) of the text through the custom font
-        pac_man_text = pacmania_font.render('Pac-Man', True, DARK_YELLOW)
-        pac_man_text_rect = pac_man_text.get_rect()
-        pac_man_text_rect.centerx = self.WINDOW_WIDTH / 2
-        pac_man_text_rect.centery = 100
-
-        #Blits the text onto the Main Menu Scene surface using text's positioned rect
-        self.main_menu_surface.blit(pac_man_text, pac_man_text_rect)
+        #Sets up the interactable play button
+        self.set_up_buttons()  
 
         #Updates all character animation based on the character_animation_speed variable
         self.pac_man.animation_update()
@@ -81,44 +81,38 @@ class MainMenuScene:
         self.pinky.animation_update()
         self.inky.animation_update()
         self.clyde.animation_update()
-
-        #Sets up the Power Pellet image
-        self.power_pellet_image = pygame.transform.scale(self.power_pellet_image, (40, 40))
-        self.power_pellet_image_rect = self.power_pellet_image.get_rect()
-        self.power_pellet_image_rect.center = (415, self.WINDOW_HEIGHT / 2 - 50)
         
         #Blits all character images and rects onto the Gameplay Scene
         self.main_menu_surface.blit(self.pac_man.get_image(), self.pac_man.get_rect())
         self.main_menu_surface.blit(self.blinky.get_image(), self.blinky.get_rect())
         self.main_menu_surface.blit(self.pinky.get_image(), self.pinky.get_rect())
         self.main_menu_surface.blit(self.inky.get_image(), self.inky.get_rect())
-        self.main_menu_surface.blit(self.clyde.get_image(), self.clyde.get_rect())
-        self.main_menu_surface.blit(self.power_pellet_image, self.power_pellet_image_rect)
-
-        #Sets up interactable buttons
-        self.set_up_buttons()        
+        self.main_menu_surface.blit(self.clyde.get_image(), self.clyde.get_rect())  
     
     #A method to set up the play and quit buttons
     def set_up_buttons(self):
-        self.play_button.scale_button(260, 74, 30)
-        self.play_button.get_image_rect().center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 120)
-        self.play_button.get_text_rect().center= (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 120)
+        self.play_button.scale_button(170, 54, 22)
+        self.play_button.get_image_rect().center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 200)
+        self.play_button.get_text_rect().center= (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 201)
         
         self.main_menu_surface.blit(self.play_button.get_image(), self.play_button.get_image_rect())
         self.main_menu_surface.blit(self.play_button.get_text(), self.play_button.get_text_rect())
 
-        self.quit_button.scale_button(260, 74, 30)
-        self.quit_button.get_image_rect().center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 220)
-        self.quit_button.get_text_rect().center= (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 220)
+        self.credits_button.scale_button(170, 54, 22)
+        self.credits_button.get_image_rect().center = (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 270)
+        self.credits_button.get_text_rect().center= (self.WINDOW_WIDTH / 2, self.WINDOW_HEIGHT / 2 + 272)
         
-        self.main_menu_surface.blit(self.quit_button.get_image(), self.quit_button.get_image_rect())
-        self.main_menu_surface.blit(self.quit_button.get_text(), self.quit_button.get_text_rect())
+        self.main_menu_surface.blit(self.credits_button.get_image(), self.credits_button.get_image_rect())
+        self.main_menu_surface.blit(self.credits_button.get_text(), self.credits_button.get_text_rect())
     
     #A method to check and handle player events for the Main Menu Scene
     def event_handler(self, event):
         '''
-        A section to handle player events for interacting with the play & quit buttons
+        A section to handle player events for interacting with the play & credits buttons
         '''
+
+        #Ensures the credits button has been pressed only once
+        self.validate_credits_button(event)
         
         #Default values for the following variables
         mouse_pos = (0, 0)
@@ -133,7 +127,7 @@ class MainMenuScene:
             mouse_pos = event.dict.get('pos') #Returns a tuple
 
         #Uses the event type to check if the player has clicked or let go of the left mouse button
-        if('button' in event.dict and                 #Checks if there is a button categrory in dict
+        if('button' in event.dict and                 #Checks if there is a button categrory in the dict
             event.type == pygame.MOUSEBUTTONDOWN and  #Checks if we're clicking down on a mouse button  
             event.dict.get('button') == 1):           #Checks if its the left mouse that were clicking
             mouse_click = True
@@ -147,22 +141,48 @@ class MainMenuScene:
         #If the player clicked and let go of the play button, then they will be directed to the Gameplay Scene
         if(self.play_button.check_input(mouse_pos, mouse_click, mouse_let_go)):
             #Stops playing and unloads the Pac-Man Theme Remix for the Main Menu Scene from the music_mixer
-            pygame.mixer.music.stop()
-            pygame.mixer.music.unload()
+            pygame.mixer_music.stop()
+            pygame.mixer_music.unload()
 
             #Loads and plays the Pac-Man Start Theme when switching to the Gameplay Scene
-            pygame.mixer.music.load('Audio/Music/Pac-Man Start Theme.ogg')
-            pygame.mixer.music.play()
+            pygame.mixer_music.load('Audio/Music/Pac-Man Start Theme.wav')
+            pygame.mixer_music.play()
             
             self.game_state_manager.set_scene_state('Gameplay Scene')
 
         '''
-        If the player clicked and let go of the quit button, the program will convert the running boolean to 
-        False to stop the game loop in the Game class
+        If (1) the player clicked and let go of the play button and
+           (2) the button hasn't been pressed before
+        
+        They will be directed to the Credits Scene
         '''
-        if(self.quit_button.check_input(mouse_pos, mouse_click, mouse_let_go)):
-            self.game_state_manager.set_running_state(False)
+        if(self.credits_button.check_input(mouse_pos, mouse_click, mouse_let_go) and
+           self.credits_button_has_been_pressed is False):
+            self.game_state_manager.set_scene_state('Credits Scene')
         
         #Debug code to ensure that the function contains all the events done by the player 
-            #print(event.dict)
-            #print(mouse_pos)
+            # print(event.dict)
+            # print(mouse_pos)
+
+    '''
+    Why does this method exist?:
+    - The event dictionary always returns the last thing the player did, unless they
+        decide to put another input
+    
+    - I used this mechanic to make Pac-Man continiously move in one direction until
+        the player clicked a different arrow key (which updated the event variable)
+
+    - Solution: I created a function to make sure that the button is pressed only once
+                and accounted for the event updating or staying the same
+    '''
+    def validate_credits_button(self, event):
+        #Checks if the button has been already pressed
+        if(self.credits_button_has_been_pressed is False):
+            #If not, the event is copied and the button pressed has been recorded
+            self.previous_button_event = event
+            self.credits_button_has_been_pressed = True
+        #Checks if the event is different (ex. moving the mouse to click the button again)
+        else:
+            #If so, the button pressed is False so that the user can switch scenes
+            if(event != self.previous_button_event):
+                self.credits_button_has_been_pressed = False
