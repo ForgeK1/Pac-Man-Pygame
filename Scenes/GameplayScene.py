@@ -827,7 +827,7 @@ class GameplayScene:
                         self.pac_man.set_death_animation(False)
                         self.pac_man.set_death_animation_timer(0)
                         self.pac_man.set_list_of_lives(3)
-                        self.pac_man.set_gained_extra_life(False)
+                        self.pac_man.set_extra_life_criteria(10000)
                         self.pac_man.set_score(0)
                         self.pac_man.set_is_caught(False)
                         self.ghost_disappear_timer = 0

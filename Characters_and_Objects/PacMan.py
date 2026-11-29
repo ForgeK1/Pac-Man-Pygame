@@ -27,9 +27,9 @@ class PacMan:
         self.movement = movement
         self.frame = 0
 
-        #Variables to keep track of Pac-Man's list of lives, if he gained an extra life (when reaching 10,000 points), # of dots earen, high score, current score, score streak (the number of ghosts eaten in a row)
+        #Variables to keep track of Pac-Man's list of lives, gaining an extra life (for every 10,000 points), # of dots earen, high score, current score, score streak (the number of ghosts eaten in a row)
         self.list_of_lives = 3
-        self.gained_extra_life = False
+        self.extra_life_criteria = 10000
         self.dots_eaten = 0
         self.high_score = 0
         self.score = 0
@@ -131,13 +131,13 @@ class PacMan:
     def set_list_of_lives(self, new_list_of_lives):
         self.list_of_lives = new_list_of_lives
 
-    #A method to return Pac-Man's gained_extra_life boolean
-    def get_gained_extra_life(self):
-        return self.gained_extra_life
+    #A method to return Pac-Man's extra_life_criteria
+    def get_extra_life_criteria(self):
+        return self.extra_life_criteria
 
-    #A method to set a new gained_extra_life boolean Pac-Man
-    def set_gained_extra_life(self, new_gained_extra_life):
-        self.gained_extra_life = new_gained_extra_life
+    #A method to set a new extra_life_criteria for Pac-Man
+    def set_extra_life_criteria(self, new_extra_life_criteria):
+        self.extra_life_criteria = new_extra_life_criteria
 
     #A method to return Pac-Man's number of dots_eaten (in a single level)
     def get_dots_eaten(self):
@@ -649,13 +649,13 @@ class PacMan:
         if(self.score > self.high_score):
             self.high_score = self.score
 
-        #If Pac-Man reaches or gets past 10,000 points, he gains an extra life
-        if(self.high_score >= 10000 and self.gained_extra_life is False):
+        #For every 10,000 points Pac-Man reaches or gets past, he gains an extra life
+        if((self.score >= self.extra_life_criteria)):
             pygame.mixer.music.load('Audio/Sound Effects/Pac-Man Extra Life.ogg')
             pygame.mixer.music.play()
 
             self.list_of_lives = self.list_of_lives + 1
-            self.gained_extra_life = True
+            self.extra_life_criteria = self.extra_life_criteria + 10000
     
     #A method to check if Pac-Man ate all of the pellets in the Gameplay Scene
     def check_ate_all_pellets(self, list_pellets, list_power_pellets):
