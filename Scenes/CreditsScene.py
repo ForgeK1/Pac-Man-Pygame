@@ -197,7 +197,7 @@ class CreditsScene:
                 event.type == pygame.MOUSEBUTTONDOWN and  
                 event.dict.get('button') == 1 and
                 self.github_link_is_clicked is False):
-                webbrowser.open("https://github.com/ForgeK1/Pac-Man-Pygame")
+                webbrowser.open("https://github.com/ForgeK1/Pac-Man-Pygame/tree/pygbag-web-app-build")
                 self.github_link_is_clicked = True
         else:
             self.HYPERLINK = (0, 127, 255) #Blue
