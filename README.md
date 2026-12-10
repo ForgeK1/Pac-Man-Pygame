@@ -16,8 +16,7 @@ After finishing Michael Eramo's Udemy Pygame course, I created a Pac-Man game in
 | Deployment  | Browser build published to itch.io  |
 
 **Resources & Documents 📜**
-- [Pac-Man Project Documentation.pdf](https://github.com/user-attachments/files/35706889/Pac-Man.Project.Documentation.pdf) (last updated 12/01/26)
-
+- [Pac-Man Project Documentation.pdf](https://drive.google.com/file/d/1BqNLDh4PiVFLhWSbRk-cNwFmQFPiaDgh/view?usp=sharing) (last updated 12/09/26)
 - [Demo Video #1](https://drive.google.com/file/d/1HhnCuW7Vb10CjlYAOaTl-eli2sP7hS7H/view?usp=sharing)
 - [Demo Video #2](https://drive.google.com/file/d/1wPrr2HnfcqDP6FlcJqEpDpUMPnqNshed/view?usp=sharing)
 - [Demo Video #3](https://drive.google.com/file/d/175cdT-fJzb79ZsAFiy99jCTUXuzk7RT_/view?usp=sharing)
