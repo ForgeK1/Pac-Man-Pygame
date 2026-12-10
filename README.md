@@ -1,5 +1,5 @@
 # Pac-Man-Pygame 
-After finishing Michael Eramo's Udemy Pygame course, I created a Pac-Man game in Python for my game programming portfolio. 💛👻
+After finishing Michael Eramo's Udemy Pygame course, I created a Pac-Man game in Python for my game programming portfolio!
 
 **Itch.io Game Link 🎮**
 - [Pac-Man Pygame](https://loneforge.itch.io/pac-man-pygame)
