@@ -20,4 +20,5 @@ After finishing Michael Eramo's Udemy Pygame course, I created a Pac-Man game in
 
 - [Demo Video #1](https://drive.google.com/file/d/1HhnCuW7Vb10CjlYAOaTl-eli2sP7hS7H/view?usp=sharing)
 - [Demo Video #2](https://drive.google.com/file/d/1wPrr2HnfcqDP6FlcJqEpDpUMPnqNshed/view?usp=sharing)
-- [Demo Video #3](https://drive.google.com/file/d/175cdT-fJzb79ZsAFiy99jCTUXuzk7RT_/view?usp=sharing) (last updated 03/05/2026)
+- [Demo Video #3](https://drive.google.com/file/d/175cdT-fJzb79ZsAFiy99jCTUXuzk7RT_/view?usp=sharing)
+- [Demo Video #4](https://drive.google.com/file/d/1Ff7luX-niWqM_8oj9q_oRdXAoe66kKep/view?usp=sharing) (last updated 12/09/2026)
